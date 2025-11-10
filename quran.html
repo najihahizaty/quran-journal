@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RefleQuran — Quran Page</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <button class="menu-btn" onclick="openPage('index.html')">← Back</button>
+    <button class="menu-btn active" onclick="openPage('quran.html')">📖 Quran</button>
+    <button class="menu-btn" onclick="openPage('reflection.html')">💭 Reflection</button>
+    <button class="menu-btn logout-btn" onclick="exitApp()">🚪 Exit</button>
+  </div>
+
+  <!-- Main -->
+  <div class="main">
+    <header class="topbar">
+      <div class="app-title">RefleQuran</div>
+      <div class="top-actions">
+        <button id="accountDisplay">U</button>
+        <button id="modeToggle" onclick="toggleMode()">🌙</button>
+      </div>
+    </header>
+
+    <section class="content">
+      <h2>Quran Dashboard</h2>
+
+      <!-- Search Section -->
+      <div class="card">
+        <h3>Search Surah</h3>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <input type="text" id="searchBar" placeholder="Search by surah name or number..." />
+          <button class="btn" onclick="searchSurah()">Search</button>
+        </div>
+      </div>
+
+      <!-- Mood Section -->
+      <div class="card">
+        <h3>Choose Your Mood 🌿</h3>
+        <select id="moodSelect" onchange="suggestSurah()">
+          <option value="">Select your mood</option>
+          <option value="calm">🕊️ Calm / Need peace</option>
+          <option value="sad">😢 Feeling sad</option>
+          <option value="thankful">💚 Feeling thankful</option>
+          <option value="lost">🌀 Feeling lost</option>
+          <option value="stressed">🔥 Stressed or anxious</option>
+          <option value="motivated">🚀 Need motivation</option>
+          <option value="repent">🕋 Seeking forgiveness</option>
+          <option value="love">💞 About love and patience</option>
+        </select>
+        <div id="moodSuggestion" style="margin-top:10px;"></div>
+      </div>
+
+      <!-- Streak Section -->
+      <div class="card">
+        <h3>Reading Streak</h3>
+        <p id="streakSummary">You have 0 reading days.</p>
+        <button class="btn" onclick="markToday()">Mark Today</button>
+        <button class="btn secondary" onclick="resetStreak()">Reset</button>
+      </div>
+
+      <!-- Continue Reading -->
+      <div class="card">
+        <h3>Continue Reading</h3>
+        <p id="continueReadingDisplay">No last surah.</p>
+        <button class="btn" onclick="continueReading()">Open</button>
+      </div>
+
+      <!-- Surah List -->
+      <div class="card">
+        <h3>All Surahs</h3>
+        <div id="surahList"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Surah Info Popup -->
+  <div class="modal" id="surahModal">
+    <div class="modal-content" id="surahModalInner">
+      <p>Loading...</p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
+
+
+

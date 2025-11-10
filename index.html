@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RefleQuran</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      background-color: #f3f6f4;
+    }
+    .home-container {
+      display: flex;
+      align-items: center;
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      padding: 40px;
+      gap: 40px;
+      max-width: 800px;
+      width: 100%;
+    }
+    .home-left img {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+    .home-right {
+      flex: 1;
+    }
+    h1 {
+      margin: 0;
+      color: #14532d;
+    }
+    p {
+      color: #4b5563;
+      margin-bottom: 20px;
+    }
+    .btn {
+      display: inline-block;
+      background: #16a34a;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 18px;
+      margin: 5px;
+      cursor: pointer;
+      transition: 0.3s;
+      font-size: 15px;
+    }
+    .btn:hover { background: #15803d; }
+    .login-box {
+      margin-top: 20px;
+      padding: 10px;
+      background: #f9fafb;
+      border-radius: 10px;
+      box-shadow: inset 0 0 5px rgba(0,0,0,0.05);
+    }
+    .login-box input {
+      width: 48%;
+      margin: 5px 1%;
+      padding: 8px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+    .login-box button {
+      background: #0d9488;
+      color: white;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 8px;
+      margin-top: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .login-box button:hover { background: #0f766e; }
+  </style>
+</head>
+<body>
+  <div class="home-container">
+    <div class="home-left">
+      <!-- Gambar app icon -->
+      <img src="images/quranlogo.png" alt="RefleQuran Logo">
+    </div>
+
+    <div class="home-right">
+      <h1>RefleQuran</h1>
+      <p>Discover, Reflect, and Grow with the Holy Quran 🌿</p>
+      <button class="btn" onclick="openPage('quran.html')">📖 Go to Quran</button>
+      <button class="btn" onclick="openPage('reflection.html')">💭 Go to Reflection</button>
+
+      <div class="login-box">
+        <input type="text" id="authNameIndex" placeholder="Enter Name">
+        <input type="password" id="authPassIndex" placeholder="Enter Password">
+        <button onclick="doAuthFromIndex()">Login</button>
+        <p id="welcomeLoginState" style="font-size:13px;color:#374151;margin-top:5px;">Not logged in</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const KEY_USER = 'rq_user';
+
+    function openPage(page){
+      window.location.href = page;
+    }
+
+    function doAuthFromIndex(){
+      const name = document.getElementById('authNameIndex').value.trim();
+      const pass = document.getElementById('authPassIndex').value.trim();
+      if(!name || !pass) return alert('Please enter both name and password!');
+      const initials = name.split(' ').map(x=>x[0]).join('').toUpperCase().slice(0,2);
+      const user = { name, initials, logged:true };
+      localStorage.setItem(KEY_USER, JSON.stringify(user));
+      document.getElementById('welcomeLoginState').textContent = `Logged in as ${name}`;
+      alert('Login successful!');
+    }
+
+    window.onload = () => {
+      const user = JSON.parse(localStorage.getItem(KEY_USER));
+      if(user?.logged) document.getElementById('welcomeLoginState').textContent = `Welcome back, ${user.name}`;
+    };
+  </script>
+</body>
+</html>
+
+
+
+

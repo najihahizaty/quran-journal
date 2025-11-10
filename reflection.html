@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RefleQuran — Reflection</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <button class="menu-btn" onclick="openPage('index.html')">← Back</button>
+    <button class="menu-btn" onclick="openPage('quran.html')">📖 Quran</button>
+    <button class="menu-btn active">💭 Reflection</button>
+    <button class="menu-btn logout-btn" onclick="exitApp()">🚪 Exit</button>
+  </div>
+
+  <!-- Main -->
+  <div class="main">
+    <header class="topbar">
+      <div class="app-title">RefleQuran</div>
+      <div class="top-actions">
+        <button id="accountDisplay">U</button>
+        <button id="modeToggle" onclick="toggleMode()">🌙</button>
+      </div>
+    </header>
+
+    <section class="content">
+      <h2>My Reflection</h2>
+
+      <div style="display:flex; gap:20px; flex-wrap:wrap;">
+        <!-- LEFT COLUMN : PRIVATE REFLECTION -->
+        <div style="flex:1; min-width:350px;">
+          <div class="card">
+            <h3>Write a Reflection</h3>
+            <input list="surahList" id="reflectSurah" placeholder="Type surah name or number">
+            <datalist id="surahList">
+            </datalist>
+
+            <div class="ayah-input">
+              <input id="reflectFrom" type="number" placeholder="From Ayah">
+              <input id="reflectTo" type="number" placeholder="To Ayah (optional)">
+            </div>
+            <textarea id="reflectionText" placeholder="Write your reflection..."></textarea>
+            <div class="reflect-options">
+              <label class="checkbox-label">
+                <input type="checkbox" id="isPublic"> Make this public
+              </label>
+              <button class="btn" onclick="saveReflection()">Send Reflection</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Your Private Reflections</h3>
+            <div id="reflectionList"></div>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN : PUBLIC REFLECTION -->
+        <div style="flex:1; min-width:350px;">
+          <div class="card">
+            <h3>Public Reflections</h3>
+            <div id="publicList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Edit Modal -->
+  <div class="modal" id="editModal">
+    <div class="modal-content">
+      <h3>Edit Reflection</h3>
+      <textarea id="editText"></textarea>
+      <div class="modal-buttons">
+        <button class="btn" onclick="saveEdit()">Save</button>
+        <button class="btn secondary" onclick="closeModal()">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
